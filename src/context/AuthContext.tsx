@@ -1,8 +1,14 @@
+
 import { createContext, useContext, useEffect, useState, ReactNode } from 'react';
 import { User, UserRole } from '../types';
 import {
-  loginUser, registerUser, saveSession, loadSession,
-  clearSession, isOnboarded, setOnboarded,
+  loginUser,
+  registerUser,
+  saveSession,
+  loadSession,
+  clearSession,
+  isOnboarded,
+  setOnboarded,
 } from '../services/authService';
 
 type AuthState = {
@@ -23,11 +29,21 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   const [onboarded, setOnboardedState] = useState(false);
 
   useEffect(() => {
-    (async () => {
-      setOnboardedState(await isOnboarded());
-      setUser(await loadSession());
-      setLoading(false);
-    })();
+    const initializeAuth = async () => {
+      try {
+        const onboardedStatus = await isOnboarded();
+        const savedUser = await loadSession();
+
+        setOnboardedState(onboardedStatus);
+        setUser(savedUser);
+      } catch (error) {
+        console.error('Auth initialization error:', error);
+      } finally {
+        setLoading(false);
+      }
+    };
+
+    initializeAuth();
   }, []);
 
   const finishOnboarding = async () => {
@@ -41,7 +57,12 @@ export function AuthProvider({ children }: { children: ReactNode }) {
     setUser(u);
   };
 
-  const signup = async (name: string, email: string, password: string, role: UserRole) => {
+  const signup = async (
+    name: string,
+    email: string,
+    password: string,
+    role: UserRole
+  ) => {
     const u = await registerUser(name, email, password, role);
     await saveSession(u);
     setUser(u);
@@ -53,7 +74,17 @@ export function AuthProvider({ children }: { children: ReactNode }) {
   };
 
   return (
-    <AuthContext.Provider value={{ user, loading, onboarded, finishOnboarding, login, signup, logout }}>
+    <AuthContext.Provider
+      value={{
+        user,
+        loading,
+        onboarded,
+        finishOnboarding,
+        login,
+        signup,
+        logout,
+      }}
+    >
       {children}
     </AuthContext.Provider>
   );
@@ -61,6 +92,10 @@ export function AuthProvider({ children }: { children: ReactNode }) {
 
 export function useAuth() {
   const ctx = useContext(AuthContext);
-  if (!ctx) throw new Error('useAuth must be used inside AuthProvider');
+
+  if (!ctx) {
+    throw new Error('useAuth must be used inside AuthProvider');
+  }
+
   return ctx;
 }
