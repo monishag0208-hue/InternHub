@@ -1,0 +1,60 @@
+{
+  "tasks": [
+    {
+      "id": "1",
+      "title": "Build Login Screen",
+      "description": "Create a login UI with email and password fields.",
+      "deadline": "2026-12-25",
+      "status": "Done",
+      "mentor": "Arun Kumar",
+      "submissionLink": "https://github.com/your-username/your-repository",
+      "submissionNote": "Completed the login screen for the InternHub application with email and password fields, login button, and account creation option. The screen is integrated into the app and tested."
+    },
+    {
+      "id": "2",
+      "title": "API Integration",
+      "description": "Connect the app to the REST API and show the data.",
+      "deadline": "2026-12-28",
+      "status": "Done",
+      "mentor": "Arun Kumar",
+      "submissionLink": "https://github.com/demo/api-integration",
+      "submissionNote": "Completed the API calls with loading and error states."
+    },
+    {
+      "id": "3",
+      "title": "Prepare Project Report",
+      "description": "Write the report with screenshots and architecture.",
+      "deadline": "2026-12-30",
+      "status": "Done",
+      "mentor": "Arun Kumar"
+    },
+    {
+      "id": "4",
+      "title": "Setup GitHub Repo",
+      "description": "Create the repo and push the initial code.",
+      "deadline": "2026-12-20",
+      "status": "Done",
+      "mentor": "Arun Kumar"
+    }
+  ],
+  "announcements": [
+    {
+      "id": "1",
+      "title": "Weekly Review Meeting",
+      "message": "Review meeting every Friday at 4 PM.",
+      "date": "2026-12-08"
+    },
+    {
+      "id": "2",
+      "title": "Submission Guidelines",
+      "message": "Upload your code to GitHub before the deadline.",
+      "date": "2026-12-05"
+    },
+    {
+      "id": "3",
+      "title": "Mentor Update",
+      "message": "Mentors will share feedback on Task 1 this week.",
+      "date": "2026-12-03"
+    }
+  ]
+}
