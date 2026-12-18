@@ -1,3 +1,4 @@
+import { isValidUrl } from '../utils/validation';
 import { useState } from 'react';
 import { Alert, ScrollView, StyleSheet } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
@@ -18,7 +19,7 @@ export default function SubmitWorkScreen({ route, navigation }: any) {
 
   const submit = async () => {
     const e: typeof errors = {};
-    if (!/^https?:\/\/\S+\.\S+/.test(link.trim())) e.link = 'Enter a valid link (starts with http:// or https://)';
+  if (!isValidUrl(link)) e.link = 'Enter a valid link (starts with http:// or https://)';
     if (note.trim().length < 10) e.note = 'Note must be at least 10 characters';
     setErrors(e);
     if (Object.keys(e).length) return;

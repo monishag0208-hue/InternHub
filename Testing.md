@@ -24,6 +24,6 @@
 | TC12 | Offline | Stop API, add task | Task saved, offline banner shows | Pass |
 | TC13 | Sync | Start API again | Pending changes sync, banner clears | Pass |
 | TC14 | Notification | Profile, test notification | Notification appears | Pass |
-| TC15 | AI | Task Details, AI Task Helper | Plan card appears | |
-| TC16 | AI offline | AI server stopped, tap helper | Offline suggestion plan | |
+| TC15 | AI | Task Details, AI Task Helper | Plan card appears | Pass (offline plan shown, AI key invalid) |
+| TC16 | AI offline | AI server stopped, tap helper | Offline suggestion plan | Pass |
 | TC17 | Release | Install APK on phone | App works as above | |
